@@ -41,13 +41,23 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## LeHoangAnh-2A202603691
 
 - Vai trò: Data, Probe & Abstention Lead.
-- Phần đã làm (file / commit):
+- Phần đã làm (file / commit): phụ trách và commit `0804abc`: `src/lab25/geometry.py`, `src/lab25/probe.py`, `submission/converter.py`, `submission/gold.jsonl`, `submission/images/`, `submission/convention_probe.json`; phụ trách report mục 1, 2, 5. 
 - Điều đã hiểu được:
+  - IoU là diện tích giao chia diện tích hợp của box dự đoán và gold. Lab coi box đạt khi IoU ≥ 0.5.
+  - Quy ước toạ độ phải đo trên endpoint bằng probe (3 thang × 2 thứ tự trục), không đoán. Nhóm đo được `norm1000`, `xyxy`.
+  - Abstention 3/3 phải đọc thận trọng: ở `abs_missing_damage` model trả REJECT không kèm box, bước kiểm tra nhất quán mới chuyển thành ABSTAIN.
 - Khó khăn và cách xử lý:
+  - Chất lượng gold box ảnh hưởng tới kết luận quy ước: box `probe_damage` thiếu mảnh vỡ làm lần đo đầu ra `absolute_pixels`. Nhóm sửa box, đo lại và ghi cả hai lần vào report.
+  - Nhóm dùng ảnh CC0 / public domain thay ảnh tự chụp (coach đồng ý), nên phải ghi nguồn và chỉnh sửa của từng ảnh vào report.
 
 ## NguyenQuangVu-2A202603407
 
 - Vai trò: Core Pipeline & Injection Lead.
-- Phần đã làm (file / commit):
+- Phần đã làm (file / commit): phụ trách và commit `12a07cc`: `src/lab25/pipeline.py`, `src/lab25/overlay.py`, `submission/predictions_main.jsonl`, `submission/predictions_stress.jsonl`, `submission/overlays/`; phụ trách report mục 4, 6, 7. 
 - Điều đã hiểu được:
+  - `enforce_consistency` ép đầu ra về ABSTAIN khi decision không hợp lệ hoặc box thiếu, sai; khi model tự từ chối thì xoá box.
+  - Decision đúng khác với bằng chứng đúng: 3/3 quyết định đúng nhưng chỉ `inv_01` đạt IoU ≥ 0.5.
+  - Phòng thủ injection gồm Zero-Trust prompt, bộ dò riêng và kiểm tra nhất quán. ASR giảm từ 1/3 xuống 0/3, đổi lại ảnh sạch tốn thêm một lời gọi model và ảnh injection bị ABSTAIN thay vì REJECT.
 - Khó khăn và cách xử lý:
+  - Model khoanh cả vật thể thay vì chi tiết (`dmg_01` cả chai, `pod_01` cả tờ biên nhận). Nhóm giữ nguyên kết quả, phân tích trong report và không sửa gold hay prompt để tăng điểm.
+  - Chữ viết tay cổ khó đọc: model ghi ngày "May 21" trong khi phiếu ghi 31/05/1824.
